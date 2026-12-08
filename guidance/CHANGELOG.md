@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-08
+
+Pages that changed: anthropic-best-practices, anthropic-models, openai-models, openai-prompting, openai-prompt-engineering
+
+- Remove on sight, "Don't think" line (anthropic-best-practices): narrowed to Fable 5.2. The page says this instruction failed to stop thinking on Fable 5.2 at medium effort and above. The old wording covered all current models and contradicted the Opus 5.5 section.
+- Remove on sight, anti-laziness line (anthropic-best-practices): the page recommends a named self-check ("Before you finish, verify your answer against [test criteria].") and limits the over-verification warning to Claude Opus 5, which is not in the current lineup. Kept the removal of anti-laziness lines and replaced the blanket ban on checks with the vendor's self-check wording.
+- Chat system prompt, medication dosing (anthropic-best-practices): corrected "each model has its own version". The page labels each block with its models, and Opus 5.5 and Sonnet 5.5 share one block.
+- Claude models intro (anthropic-best-practices, migration item 7): added the append-only history rule for all four current models. Changes go in a mid-conversation system message.
+- OpenAI models, developer message line (openai-prompt-engineering): added that reused examples and reference material go before the user's changing input so they can be cached.
+- Lineups checked against anthropic-models and openai-models. No model was added or removed. Descriptions, default efforts and the "start with" advice match the file.
+- openai-prompting: confirms keeping prompts in code and moving off prompt IDs. No edit needed.
+- Not adopted (openai-prompt-engineering): the front-end ("world class web developer") and agentic ("You must plan extensively") sample prompts. The page labels them as GPT-5 samples and points to the latest-model guide instead. They also conflict with the file's plain-emphasis and role rules.
+- Left out (all pages): code samples and setup steps that ask the reader to run commands (curl and SDK calls, "Install jq before running the curl example"). Also left out links that point readers elsewhere or off the allowed domains: llms.txt, claude.ai, the support site, Discord, GitHub, the claude.com blog, the cookbook and the Playground.
+
 ## 2026-11-24
 
 Pages that changed: anthropic-best-practices, anthropic-models, openai-latest-model, openai-models, openai-prompt-engineering, openai-model-selection, anthropic-prompting-claude-haiku-5-5

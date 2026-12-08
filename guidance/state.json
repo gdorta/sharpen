@@ -1,16 +1,16 @@
 {
   "errors": {},
-  "last_checked": "2026-11-24",
+  "last_checked": "2026-12-08",
   "sources": {
     "anthropic-best-practices": {
-      "last_changed": "2026-11-24",
-      "sha256": "e2eb2735d5364e88c262519476f64a5f5e5faaf57dc219b81b86c286a2b5a267",
+      "last_changed": "2026-12-08",
+      "sha256": "ac9ff0ed1a3c35ce0b37cd6f70ed084774e9241127d48a8aed6ea1d256210f53",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
       "vendor": "anthropic"
     },
     "anthropic-models": {
-      "last_changed": "2026-11-24",
-      "sha256": "41f5ac40ac7890dc6983142312f31f0719430c3c242fc93a3fc5bc63e3816641",
+      "last_changed": "2026-12-08",
+      "sha256": "62d3894188fde287da26970411392b07a8581c45804dc36c7a732bd60c6c9615",
       "url": "https://platform.claude.com/docs/en/models/overview.md",
       "vendor": "anthropic"
     },
@@ -81,20 +81,20 @@
       "vendor": "openai"
     },
     "openai-models": {
-      "last_changed": "2026-11-24",
-      "sha256": "17ccdfe4098e838f457e2b6b104dd7ba934382220db78f7e11946d90b1af0687",
+      "last_changed": "2026-12-08",
+      "sha256": "11d5858546e248e946a730aca9b8d09e2a9879ee799ba08bc3e41a2687b977e6",
       "url": "https://developers.openai.com/api/docs/models.md",
       "vendor": "openai"
     },
     "openai-prompt-engineering": {
-      "last_changed": "2026-11-24",
-      "sha256": "ff1fd5e2b1b19f6bb0578d9a7f985aa21ab069d8c909ea800047cdd85aa390bb",
+      "last_changed": "2026-12-08",
+      "sha256": "cd5f6e73b4875fdf49c8633aff4826bcaf14176afdf7689a627f1f0dc8c4c5bc",
       "url": "https://developers.openai.com/api/docs/guides/prompt-engineering.md",
       "vendor": "openai"
     },
     "openai-prompting": {
-      "last_changed": "2026-11-12",
-      "sha256": "7a787da4ded9754ff0137102576bfc1410e729d250d2c87eee793fa1b4b73332",
+      "last_changed": "2026-12-08",
+      "sha256": "d2ee76cae6925afa28f1d388083b6c63f50f91f89eda9cf2b1e1dfee83d6a512",
       "url": "https://developers.openai.com/api/docs/guides/prompting.md",
       "vendor": "openai"
     }

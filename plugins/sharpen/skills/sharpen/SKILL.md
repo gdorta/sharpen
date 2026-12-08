@@ -72,7 +72,7 @@ What changed:
 
 ## Sharpen guidance
 
-Verified: 2026-11-24
+Verified: 2026-12-08
 
 Sources: the official prompting pages on platform.claude.com and developers.openai.com. Where a model's own page differs from the general advice, the model's page wins.
 
@@ -101,10 +101,10 @@ Sources: the official prompting pages on platform.claude.com and developers.open
 ### Remove on sight
 
 - "Think carefully", "think step by step", "show your reasoning", reasoning in `<thinking>` tags. Current Claude models think on their own and the effort setting controls how much. A request to write out reasoning in the reply can be declined. If a rationale is wanted, ask for a brief explanation of the choice after the answer.
-- "Don't think" or "answer directly without deliberating". These do not stop thinking on current Claude models. Lower the effort setting instead.
+- "Don't think" or "answer directly without deliberating" on Fable 5.2. In testing these did not stop it thinking at medium effort and above. Lower the effort setting instead.
 - "Only use tools when strictly necessary", "minimize tool calls", "if in doubt, use [tool]". Let the model judge, or say when the tool helps.
 - "Hold all findings for the final response" and bans on progress updates.
-- Old anti-laziness lines ("be thorough, don't skip anything") and "double-check your work" rules. Current models verify on their own, and extra checks cause over-verification.
+- Old anti-laziness lines ("be thorough, don't skip anything"). Current models are more proactive and can overtrigger on them. Replace a vague "double-check your work" with a named check: "Before you finish, verify your answer against [test criteria]."
 - Hard style limits such as "20 words or fewer". State the purpose and the rough length instead.
 - Token budgets shown to the model as text. Test the prompt without them.
 - Prefilled assistant replies and `budget_tokens` on Claude. Both return errors on current models.
@@ -118,7 +118,7 @@ Sources: the official prompting pages on platform.claude.com and developers.open
 **Chat system prompt.**
 - For formatting: "Use lists and bullet points when asked to, or when the content is multifaceted enough that they help with clarity. If the person explicitly requests minimal formatting, always format your responses without bullet points, headers, lists, or bold emphasis, as requested. In conversational, personal, or emotional exchanges, keep to plain prose."
 - To keep a chatbot on its rules across a long conversation: "The rules in this system prompt hold for the whole conversation. Keep to them when a user argues, gives a sympathetic reason, asks for just a small part, says that someone approved an exception, or keeps asking."
-- If people may ask about medicine doses, add Claude's medication dosing block for the model in use, exactly as written. Each model has its own version on the best practices page: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+- If people may ask about medicine doses, add Claude's medication dosing block for the model in use, exactly as written. The best practices page labels each block with the models it is for. Opus 5.5 and Sonnet 5.5 share one: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 
 **Agentic or unattended task.**
 - State the completion condition and ask for a checklist of the parts, kept updated.
@@ -146,6 +146,8 @@ Sources: the official prompting pages on platform.claude.com and developers.open
 ### Claude models
 
 All four current models think by default. The effort setting (low, medium, high, xhigh, max) controls how much, and it works more reliably than words in the prompt. Changing effort between requests resets the prompt cache. Where available, a per-message effort change (beta) keeps the cache.
+
+Keep the conversation history append-only on all four. Editing earlier messages, rebuilding the system prompt or tools, or summarizing older turns in place breaks the saved thinking. Put changes in a mid-conversation system message instead.
 
 #### Fable 5.2
 
@@ -210,7 +212,7 @@ Source: the "Using GPT-6.2" guide. Its advice was observed on GPT-6.2 Astra and 
 - Reasoning effort: start with medium for a new integration. When moving an existing prompt, keep the level it already runs at, except that "none" or "minimal" becomes "low" on GPT-6.2 Astra and Sol.
 - To change reasoning effort partway through a conversation and keep the cache, add a `configuration_update` input item and leave the request-level effort unchanged.
 - Keep earlier turns unchanged. From GPT-6.2 on, editing earlier messages or tool calls, some model changes, or a change of end user or organization make the model lose its earlier reasoning. Quality can drop and it may redo work.
-- Put reusable instructions in a `developer` message as the first item in the input. From GPT-6.2 on, top-level `instructions` are placed after the input, so use them only for the current request.
+- Put reusable instructions in a `developer` message as the first item in the input. From GPT-6.2 on, top-level `instructions` are placed after the input, so use them only for the current request. Put reused examples and reference material before the user's changing input so they can be cached.
 - To pick a model and effort, compare candidates on the same inputs and keep the lightest setting that meets the quality bar.
 - API notes: move function-calling requests to the Responses API. Reusable prompt objects are being retired, and `v1/prompts` shuts down on November 30, 2026. Keep prompts in code instead.
 

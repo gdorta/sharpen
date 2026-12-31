@@ -1,59 +1,65 @@
 {
   "errors": {},
-  "last_checked": "2026-12-08",
+  "last_checked": "2026-12-31",
   "sources": {
     "anthropic-best-practices": {
-      "last_changed": "2026-12-08",
-      "sha256": "ac9ff0ed1a3c35ce0b37cd6f70ed084774e9241127d48a8aed6ea1d256210f53",
+      "last_changed": "2026-12-31",
+      "sha256": "fd3fbd64a7aa86fa805da9d849c1170efcb49f6834ee35364b6ea1bc1f7faad1",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
       "vendor": "anthropic"
     },
     "anthropic-models": {
-      "last_changed": "2026-12-08",
-      "sha256": "62d3894188fde287da26970411392b07a8581c45804dc36c7a732bd60c6c9615",
+      "last_changed": "2026-12-31",
+      "sha256": "1eb4d520c2aee253ca3a435bf01e12d55302697659980238385c2e110e6e439b",
       "url": "https://platform.claude.com/docs/en/models/overview.md",
       "vendor": "anthropic"
     },
     "anthropic-prompting-claude-fable-5": {
-      "last_changed": "2026-11-12",
-      "sha256": "d809aae83b41969254007894c700664d8e5ecc107e3377b01d142924616e33c8",
+      "last_changed": "2026-12-31",
+      "sha256": "bf6f1f064f93174a772cb51b2b3a8e5531481b8cb3fb60ed889bb27a4019a9a7",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md",
       "vendor": "anthropic"
     },
     "anthropic-prompting-claude-fable-5-1": {
-      "last_changed": "2026-11-16",
-      "sha256": "7a71c59ccbb0d6e18ef5a6dbebda6e6d1f7a996e6adba831e44b4b73d6af6755",
+      "last_changed": "2026-12-31",
+      "sha256": "ed0bc816c65ebfc63f548c4187b9ea9c7f8d544ae1a405809f4d1832158479cf",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md",
       "vendor": "anthropic"
     },
     "anthropic-prompting-claude-fable-5-2": {
-      "last_changed": "2026-11-16",
-      "sha256": "c20db12661c1cea8594aaf29a20dc2ad460437200f6ffbbbf8d3086b9c724c5d",
+      "last_changed": "2026-12-31",
+      "sha256": "a97a5b3a806705fac3333113896f7b3dde010559592e3f6f6918984f599c7efa",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md",
       "vendor": "anthropic"
     },
     "anthropic-prompting-claude-haiku-5-5": {
-      "last_changed": "2026-11-24",
-      "sha256": "19ef5baedd6303ce1383213cbcd8a26be74aa5b3097ae466cb0b0aa7b6766d5c",
+      "last_changed": "2026-12-31",
+      "sha256": "e2289d1d7fd6e21259148c1173f1e8468d5cd1b174b4bc147ad3f1c2a4492f50",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md",
       "vendor": "anthropic"
     },
     "anthropic-prompting-claude-opus-4-8": {
-      "last_changed": "2026-11-12",
-      "sha256": "e0b9e6d9eb54b13798ed8ca5b37b7b6763655032cbf11a04fa1a399aac6ec9a7",
+      "last_changed": "2026-12-31",
+      "sha256": "1ab85b3e05a7402176d084d7b7aceca5932603b10a085e1450773b5f87d6dc13",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8.md",
       "vendor": "anthropic"
     },
     "anthropic-prompting-claude-opus-5": {
-      "last_changed": "2026-11-12",
-      "sha256": "b34cb10619cc7b2ba2b6a195210673055c6fb84e1c5d1141ffd26a863f6514a0",
+      "last_changed": "2026-12-31",
+      "sha256": "f3ddf555839b3947b4466c7ff3dd01f3098b23dabd614801e1c6b9654b2b1f97",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md",
       "vendor": "anthropic"
     },
     "anthropic-prompting-claude-opus-5-5": {
-      "last_changed": "2026-11-16",
-      "sha256": "6171e5c0ada4178cf93c40470f7371df9e7380e8b6514b9fb34e183c914c784a",
+      "last_changed": "2026-12-31",
+      "sha256": "2bd50e24b24c17b09398bafdcbc70ab598ebd2141c455bf3a5ae93c004d0773b",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md",
+      "vendor": "anthropic"
+    },
+    "anthropic-prompting-claude-opus-5-6": {
+      "last_changed": "2026-12-31",
+      "sha256": "e349f6122f531ecf8caa9e2c028fd4c0cb2c532014037e3fc132ce91697f72b5",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md",
       "vendor": "anthropic"
     },
     "anthropic-prompting-claude-sonnet-5": {
@@ -63,38 +69,44 @@
       "vendor": "anthropic"
     },
     "anthropic-prompting-claude-sonnet-5-5": {
-      "last_changed": "2026-11-12",
-      "sha256": "c3197181ae54c77e0333cb6965b916cdb27a23efcf2469d25fae93f0ff3d65e0",
+      "last_changed": "2026-12-31",
+      "sha256": "b639c2aa671dd47e9ed95f1d71c6efc4c50aeb3e4e2a9707fdff1bb990fd2929",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md",
       "vendor": "anthropic"
     },
+    "anthropic-prompting-claude-sonnet-5-6": {
+      "last_changed": "2026-12-31",
+      "sha256": "1ad53669fa8a66748dc6d2ef135be4ede5a2853777112c42ab92cfd379c3985d",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md",
+      "vendor": "anthropic"
+    },
     "openai-latest-model": {
-      "last_changed": "2026-11-24",
-      "sha256": "6cae4cd655aaab31cea56ded3d174545368b31c4603a171676777aff57e3d463",
+      "last_changed": "2026-12-31",
+      "sha256": "fc86f3c8af44e8db897259ed3c3466d6800133e60dc463c931ca3a815da00f17",
       "url": "https://developers.openai.com/api/docs/guides/latest-model.md",
       "vendor": "openai"
     },
     "openai-model-selection": {
-      "last_changed": "2026-11-24",
-      "sha256": "88391b8b984791c3e2dc4de33ed74295e323f9df03847a5a7aa93da6a295af65",
+      "last_changed": "2026-12-31",
+      "sha256": "0afa529555125eb4d36dafe1f1983f9e6f5bbc314dcba7011d1e93078a24a17f",
       "url": "https://developers.openai.com/api/docs/guides/model-selection.md",
       "vendor": "openai"
     },
     "openai-models": {
-      "last_changed": "2026-12-08",
-      "sha256": "11d5858546e248e946a730aca9b8d09e2a9879ee799ba08bc3e41a2687b977e6",
+      "last_changed": "2026-12-31",
+      "sha256": "4e9e8bba22b758fd2dcea5983ecebf7592f79319e822d722c96904619fd175e1",
       "url": "https://developers.openai.com/api/docs/models.md",
       "vendor": "openai"
     },
     "openai-prompt-engineering": {
-      "last_changed": "2026-12-08",
-      "sha256": "cd5f6e73b4875fdf49c8633aff4826bcaf14176afdf7689a627f1f0dc8c4c5bc",
+      "last_changed": "2026-12-31",
+      "sha256": "6597a6feb07828a3439a41b938b50f887385faf79979c2aa400416950f050c35",
       "url": "https://developers.openai.com/api/docs/guides/prompt-engineering.md",
       "vendor": "openai"
     },
     "openai-prompting": {
-      "last_changed": "2026-12-08",
-      "sha256": "d2ee76cae6925afa28f1d388083b6c63f50f91f89eda9cf2b1e1dfee83d6a512",
+      "last_changed": "2026-12-31",
+      "sha256": "9c13f959e094ceca7dce6ca9070aa558297f9ebd6b8fe0a559af7d71ddbbb2a0",
       "url": "https://developers.openai.com/api/docs/guides/prompting.md",
       "vendor": "openai"
     }

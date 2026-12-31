@@ -114,3 +114,15 @@ jobs:
           git add guidance/state.json
           git diff --cached --quiet || git commit -m "Checked the official pages, nothing to update"
           git push
+
+      - name: Say so when a run fails
+        if: failure()
+        run: |
+          title="The weekly update is failing"
+          body="Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          number=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

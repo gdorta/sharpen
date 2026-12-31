@@ -40,6 +40,6 @@ jobs:
         run: |
           git config user.name "sharpen-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add plugins sharpen.zip
+          git add plugins sharpen.zip README.md
           git diff --cached --quiet || git commit -m "Rebuild the skill"
           git push

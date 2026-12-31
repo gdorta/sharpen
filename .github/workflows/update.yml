@@ -79,7 +79,7 @@ jobs:
       - name: Ship the update
         if: steps.eval.outputs.passed == 'true' && steps.review.outputs.verdict != 'fail'
         run: |
-          git add guidance plugins sharpen.zip
+          git add guidance plugins sharpen.zip README.md
           git commit -m "Update guidance from the official pages"
           git push
 
@@ -88,7 +88,7 @@ jobs:
         run: |
           branch="proposed/$(date +%F)"
           git checkout -b "$branch"
-          git add guidance plugins sharpen.zip
+          git add guidance plugins sharpen.zip README.md
           git commit -m "Proposed guidance update, held for review"
           git push --force origin "$branch"
           git checkout "${{ github.ref_name }}"

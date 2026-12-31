@@ -14,14 +14,16 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from llm import ask  # noqa: E402
+from validate import check  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GUIDANCE = ROOT / "guidance" / "guidance.md"
 CHANGELOG = ROOT / "guidance" / "CHANGELOG.md"
 CHANGED = ROOT / ".work" / "changed.json"
-MODEL = os.environ.get("SHARPEN_UPDATE_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("SHARPEN_UPDATE_MODEL", "claude-opus-5-6")
 PER_PAGE_CHARS = 120_000
-TOTAL_CHARS = 400_000
+TOTAL_CHARS = 900_000
+MAX_REPAIRS = 2
 
 SYSTEM = """You maintain a short reference file called guidance.md. A prompt-rewriting skill reads it to learn how to write prompts for the current Claude and OpenAI models. People who are not engineers rely on it, so it has to stay accurate, short and plain.
 
@@ -32,7 +34,7 @@ How to work:
 - Keep the same top-level headings in the same order. Under each vendor, keep one section per model in that vendor's current lineup as the models page lists it. Add a section when a new model appears. Remove a section when a model leaves the current lineup.
 - For each model, record what a prompt writer needs: what the model is best for, the effort setting to start with, behaviors that differ from its siblings, the wording the vendor suggests (quoted exactly), and what to remove from older prompts.
 - Write short, plain sentences. No em dashes. No marketing language.
-- Keep the whole file under 24,000 characters. If it grows past that, cut the least useful lines first.
+- Keep the whole file under 26,000 characters. If it grows past that, cut the least useful lines first, starting with details that matter only to people building software on the API.
 - Leave the "Verified:" line alone. A script sets the date.
 - Link only to platform.claude.com and developers.openai.com.
 
@@ -48,6 +50,25 @@ the complete updated file
 </changelog>
 
 If the changed pages give no reason to edit the file, reply with <no_change/> followed by the changelog block explaining why."""
+
+
+def repair(text, allowed):
+    """Send a draft that breaks a fixed rule back to the model, instead of failing the run."""
+    for _ in range(MAX_REPAIRS):
+        problems = check(text, allowed)
+        if not problems:
+            break
+        print("sent back for repair: " + "; ".join(problems))
+        user = (f"<current_guidance>\n{text.strip()}\n</current_guidance>\n\n"
+                "This draft breaks these rules:\n- " + "\n- ".join(problems)
+                + "\n\nFix only these problems. If it is too long, bring it under 26,000 characters by "
+                "cutting the least useful lines. Keep every model section and every top-level heading. "
+                "Add nothing new.")
+        reply = ask(MODEL, SYSTEM, user, max_tokens=64_000)
+        body = re.search(r"<guidance>\s*(.*?)\s*</guidance>", reply, re.S)
+        if body:
+            text = body.group(1).strip() + "\n"
+    return text
 
 
 def main():
@@ -70,7 +91,7 @@ def main():
     user = (f"<current_guidance>\n{current}\n</current_guidance>\n\n"
             + "\n\n".join(blocks)
             + "\n\nUpdate the guidance file from these pages.")
-    reply = ask(MODEL, SYSTEM, user, max_tokens=32_000)
+    reply = ask(MODEL, SYSTEM, user, max_tokens=64_000)
 
     notes = re.search(r"<changelog>\s*(.*?)\s*</changelog>", reply, re.S)
     notes = notes.group(1).strip() if notes else "- No notes returned."
@@ -84,7 +105,8 @@ def main():
             return 1
         print("the model found nothing to change")
     else:
-        text = body.group(1).strip() + "\n"
+        allowed = set(json.loads((ROOT / "guidance" / "sources.json").read_text())["allowed_domains"])
+        text = repair(body.group(1).strip() + "\n", allowed)
         text, count = re.subn(r"(?m)^Verified: .*$", f"Verified: {today}", text, count=1)
         if count != 1:
             print("the new file lost its Verified line")

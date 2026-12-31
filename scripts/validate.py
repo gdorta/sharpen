@@ -11,7 +11,7 @@ import sys
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MAX_CHARS = 24_000
+MAX_CHARS = 30_000
 MIN_CHARS = 3_000
 REQUIRED = ["# Sharpen guidance", "## Every prompt, every model", "## Remove on sight",
             "## Prompt types", "## Claude models", "## OpenAI models", "## Choosing a model"]

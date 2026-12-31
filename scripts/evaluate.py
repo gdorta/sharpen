@@ -37,10 +37,10 @@ CASES = ROOT / "evals" / "cases.jsonl"
 RUBRIC = ROOT / "evals" / "rubric.md"
 REPORT = ROOT / ".work" / "eval_report.md"
 MODELS = {
-    "anthropic": {"writer": os.environ.get("SHARPEN_EVAL_MODEL", "claude-sonnet-5-5"),
-                  "judge": os.environ.get("SHARPEN_JUDGE_MODEL", "claude-opus-5-5")},
-    "openai": {"writer": os.environ.get("SHARPEN_EVAL_MODEL_OPENAI", "gpt-6.1-sol"),
-               "judge": os.environ.get("SHARPEN_JUDGE_MODEL_OPENAI", "gpt-6-astra")},
+    "anthropic": {"writer": os.environ.get("SHARPEN_EVAL_MODEL", "claude-sonnet-5-6"),
+                  "judge": os.environ.get("SHARPEN_JUDGE_MODEL", "claude-opus-5-6")},
+    "openai": {"writer": os.environ.get("SHARPEN_EVAL_MODEL_OPENAI", "gpt-6.2-sol"),
+               "judge": os.environ.get("SHARPEN_JUDGE_MODEL_OPENAI", "gpt-6.3-astra")},
 }
 MEAN_SLACK = 0.3
 LAB_SLACK = 0.6  # each lab's half is only ten drafts, so its average moves more by chance

@@ -64,8 +64,8 @@ def _ask_openai(model, system, user, max_tokens):
         _clients["openai"] = OpenAI(max_retries=4, timeout=900)
     response = _clients["openai"].responses.create(
         model=model,
-        instructions=system,
-        input=user,
+        input=[{"role": "developer", "content": system},
+               {"role": "user", "content": user}],
         max_output_tokens=max(max_tokens, OPENAI_MIN_TOKENS),
     )
     return (response.output_text or "").strip()

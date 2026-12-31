@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-31
+
+Pages that changed: anthropic-best-practices, anthropic-models, openai-latest-model, openai-models, openai-prompting, openai-prompt-engineering, openai-model-selection, anthropic-prompting-claude-fable-5, anthropic-prompting-claude-fable-5-1, anthropic-prompting-claude-fable-5-2, anthropic-prompting-claude-haiku-5-5, anthropic-prompting-claude-opus-4-8, anthropic-prompting-claude-opus-5, anthropic-prompting-claude-opus-5-5, anthropic-prompting-claude-opus-5-6, anthropic-prompting-claude-sonnet-5-5, anthropic-prompting-claude-sonnet-5-6
+
+- Replaced the Opus 5.5 section with Opus 5.6, now the current Opus model (Claude models overview; Prompting Claude Opus 5.6). Opus 5.5-only wording was removed with it.
+- Replaced the Sonnet 5.5 section with Sonnet 5.6, including the new medium default effort (Claude models overview; Prompting Claude Sonnet 5.6).
+- Replaced the GPT-6.2 Astra section with GPT-6.3 Astra (OpenAI Models; Using GPT-6.3; Model selection).
+- Moved a few short tips from the old GPT-6.2 Astra section into GPT-6.2 Sol, because the file recorded them as observed on both models and Sol is still current (OpenAI Models for the lineup; wording from the previous file).
+- Updated the OpenAI source line, the effort migration note and the prompt object note, and removed the past shutdown date (Using GPT-6.3; Prompting; Prompt engineering).
+- Medication dosing: each current Claude model now has its own block (Claude prompting best practices).
+- "Don't think" lines: added Haiku 5.5, where they also failed in testing (Prompting Claude Haiku 5.5).
+- Haiku 5.5: the model to compare at xhigh or max is now Sonnet 5.6 (Prompting Claude Haiku 5.5).
+- `temperature` line: dropped GPT-6.2 Astra, which left the featured lineup. The changed pages do not say whether the "always" rule applies to GPT-6.3 Astra (OpenAI Models).
+- Choosing a model: updated names and added design to GPT-6.3 Astra's uses (Claude models overview; Model selection).
+- Cut for length, not because a page changed: per-message effort, `configuration_update`, some causes of lost OpenAI reasoning, the Fable 5.2 harness reminder, Haiku 5.5 notes on JSON with thinking off, empty replies and mid-task messages, and Luna's Chat Completions limit.
+- Left out developer-only details on caching, compaction, slow commands, removed tools and refusal handling (Prompting Claude Opus 5.6; Prompting Claude Sonnet 5.6).
+- Left out sample prompts that use "world class" role text or ask for extensive planning and reflection, because the GPT-6.3 guide advises trimming broad instructions (Prompt engineering).
+- Left out text asking the reader to run commands: the `/claude-api` prompt updater (Prompting Claude Opus 5.6; Prompting Claude Sonnet 5.6) and the `$openai-docs` migration command (Using GPT-6.3).
+- No edits needed from the pages for Fable 5, Fable 5.1, Fable 5.2, Opus 4.8, Opus 5, Opus 5.5 and Sonnet 5.5. Fable 5.2 guidance still matches its page, and the others are not in the current lineup.
+- Checked by hand after the second opinion held this update: restored the note that a per-message effort change keeps the prompt cache (effort page), and labelled the GPT-6.2 notes with the guide they came from.
+
 ## 2026-12-08
 
 Pages that changed: anthropic-best-practices, anthropic-models, openai-models, openai-prompting, openai-prompt-engineering

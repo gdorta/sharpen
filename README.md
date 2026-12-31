@@ -40,6 +40,23 @@ Sharpen has been tested in Claude, in ChatGPT and in Codex. If something does no
 | `sharpen for <model> <draft>` | A prompt written for the model you name |
 | `sharpen review <draft>` | What is strong, what is weak, and the three changes that matter most |
 
+## Models it knows
+
+These are the current models from both labs. This list updates itself along with the guidance.
+
+<!-- models:start -->
+| Lab | Model | What it is for |
+|---|---|---|
+| Anthropic | Claude Fable 5.2 | For demanding reasoning and long-horizon agentic work. |
+| Anthropic | Claude Opus 5.6 | For long-running agentic coding and knowledge work. The vendor's suggested starting point for most workloads. |
+| Anthropic | Claude Sonnet 5.6 | The best combination of speed and intelligence. |
+| Anthropic | Claude Haiku 5.5 | For high-volume, latency-sensitive tasks such as classification, extraction and routing. |
+| OpenAI | GPT-6.3 Astra | The flagship model for the hardest projects: coding, visual design, research and professional work. |
+| OpenAI | GPT-6.2 Sol | The go-to model for everyday work, from coding to running agents at scale. The suggested start for most API workflows. |
+| OpenAI | GPT-6.1 Terra | Fast and efficient, for visual reasoning, precise computer use and clear, natural writing. |
+| OpenAI | GPT-6 Luna | The most efficient model, for focused, high-volume tasks. |
+<!-- models:end -->
+
 ## How it stays current
 
 I wanted to share this with friends and family without ever asking them to install it again. So I split it into two parts.
@@ -52,7 +69,7 @@ Every Monday, a job in this repo keeps that file current:
 
 1. **It checks.** It reads the official pages listed in [guidance/sources.json](guidance/sources.json) and compares them with the week before. It finds pages for new models by itself.
 2. **It drafts.** If a page changed, a Claude model drafts the update to the guidance file.
-3. **It checks for safety.** Fixed rules turn away a draft that is too long, that links anywhere other than the two official sites, or that contains anything that reads like a command.
+3. **It checks for safety.** Fixed rules turn away a draft that is too long, that links anywhere other than the two official sites, or that contains anything that reads like a command. The model gets two tries to fix it, and nothing goes out until it passes.
 4. **It asks for a second opinion.** An OpenAI model checks every changed line against the official pages. If it finds a line the pages do not support, the update waits for me.
 5. **It tests.** Twenty sample drafts in [evals/cases.jsonl](evals/cases.jsonl) are sharpened with the old guidance and with the new. A Claude model rewrites half of them and an OpenAI model rewrites the other half. Each pair is then scored by the other lab's model, without knowing which is which, so neither lab grades its own work.
 6. **It publishes, or it waits for me.** If the new guidance does no harm, it goes out. If there is any doubt, it is held until I review it.

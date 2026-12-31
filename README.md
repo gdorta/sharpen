@@ -48,10 +48,10 @@ These are the current models from both labs. This list updates itself along with
 | Lab | Model | What it is for |
 |---|---|---|
 | Anthropic | Claude Fable 5.2 | For demanding reasoning and long-horizon agentic work. |
-| Anthropic | Claude Opus 5.5 | For long-running agentic coding and knowledge work. The vendor's suggested starting point for most workloads. |
-| Anthropic | Claude Sonnet 5.5 | The best combination of speed and intelligence. |
+| Anthropic | Claude Opus 5.6 | For long-running agentic coding and knowledge work. The vendor's suggested starting point for most workloads. |
+| Anthropic | Claude Sonnet 5.6 | The best combination of speed and intelligence. |
 | Anthropic | Claude Haiku 5.5 | For high-volume, latency-sensitive tasks such as classification, extraction and routing. |
-| OpenAI | GPT-6.2 Astra | The flagship and most capable model, for the hardest projects from start to finish, complex reasoning and coding. |
+| OpenAI | GPT-6.3 Astra | The flagship model for the hardest projects: coding, visual design, research and professional work. |
 | OpenAI | GPT-6.2 Sol | The go-to model for everyday work, from coding to running agents at scale. The suggested start for most API workflows. |
 | OpenAI | GPT-6.1 Terra | Fast and efficient, for visual reasoning, precise computer use and clear, natural writing. |
 | OpenAI | GPT-6 Luna | The most efficient model, for focused, high-volume tasks. |
